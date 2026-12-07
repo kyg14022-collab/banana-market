@@ -85,7 +85,7 @@ h2{font-size:26px;line-height:1.35;font-weight:700;letter-spacing:-.03em;margin:
 .ihead .pr{margin-left:auto}
 .ihead>*{min-width:0}
 .iname{font-size:19px;font-weight:700;letter-spacing:-.02em}
-.pchg{font-size:.6em;margin-right:4px;vertical-align:.18em}
+.pchg{font-size:.6em;margin-right:6px;vertical-align:.18em;letter-spacing:-.02em;font-weight:700}
 .pchg.up{color:#e0322f}.pchg.dn{color:#2f6fe4}
 .was{margin:6px 0 0;font-size:15px;color:var(--sub);font-weight:500}
 .pr{font-size:26px;font-weight:700;letter-spacing:-.035em;color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -237,9 +237,9 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
 <div id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js?v=202612071549"></script>
-<script src="assets/common.js?v=202612071549"></script>
-<script src="assets/search.js?v=202612071549"></script>
+<script src="config.js?v=202612071550"></script>
+<script src="assets/common.js?v=202612071550"></script>
+<script src="assets/search.js?v=202612071550"></script>
 <script>
 (function () {
   var B = window.BM, esc = B.esc, price = B.price, py = B.py, lvl = B.lvl, regStr = B.regStr, todayStr = B.todayStr;
@@ -281,7 +281,8 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
   var pmark = function (l) {
     var d = chg(l); if (!d) return '';
     var t = '이전 ' + B.won(l.prev) + (d === 'up' ? '에서 올림' : '에서 내림');
-    return '<span class="pchg ' + d + '" title="' + esc(t) + '"><span aria-hidden="true">' + (d === 'up' ? '▲' : '▼') + '</span><span class="sr">' + esc(t) + '</span></span>';
+    var amt = B.won(Math.round(Math.abs(l.price - l.prev) * 10000) / 10000);
+    return '<span class="pchg ' + d + '" title="' + esc(t) + '"><span aria-hidden="true">' + (d === 'up' ? '▲' : '▼') + amt + '</span><span class="sr">' + esc(t) + ', ' + amt + (d === 'up' ? ' 올림' : ' 내림') + '</span></span>';
   };
   var match = function (l) {
     return (!F.dong || (C.find(function (c) { return c.n === l.cx; }) || {}).d === F.dong) && (!F.cx || l.cx === F.cx) && (!F.area || B.pyOf(l) === F.area) &&

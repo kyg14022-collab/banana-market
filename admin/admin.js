@@ -197,7 +197,7 @@
   var pmark = function (l) {
     if (l.prev == null || l.prev === l.price) return '';
     var up = l.price > l.prev, t = '이전 ' + won(l.prev) + (l.pchg ? ' · ' + md(l.pchg) + ' 변경' : '');
-    return '<span class="pchg ' + (up ? 'up' : 'dn') + '" title="' + esc(t) + '"><span aria-hidden="true">' + (up ? '▲' : '▼') + '</span><span class="sr">' + (up ? '올림, ' : '내림, ') + esc(t) + '</span></span>';
+    return '<span class="pchg ' + (up ? 'up' : 'dn') + '" title="' + esc(t) + '"><span aria-hidden="true">' + (up ? '▲' : '▼') + won(Math.round(Math.abs(l.price - l.prev) * 10000) / 10000) + '</span><span class="sr">' + (up ? '올림, ' : '내림, ') + esc(t) + '</span></span>';
   };
   function listView() {
     var all = S.listings;
