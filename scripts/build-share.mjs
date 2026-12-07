@@ -20,7 +20,7 @@ const get = async (q) => {
 };
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const won = (p) => { const u = Math.floor(p + 1e-9), m = Math.round((p - u) * 10000); return ((u ? u + '억' : '') + (m ? ' ' + m.toLocaleString('ko-KR') + '만' : '')) || '0'; };
+const won = (p) => { const u = Math.floor(p + 1e-9), m = Math.round((p - u) * 10000); return ((u ? u + '억' : '') + (m ? ' ' + m.toLocaleString('ko-KR') + '만' : '')).trim() || '0'; };
 const dong = (v) => { v = String(v || '').trim(); return !v ? '' : /동$/.test(v) ? v : v + '동'; };
 const lvl = (l) => l.floor_level || (l.floor_no == null ? '' : (l.floor_no / l.total_floors <= 1 / 3 ? '저층' : l.floor_no / l.total_floors <= 2 / 3 ? '중층' : '고층'));
 

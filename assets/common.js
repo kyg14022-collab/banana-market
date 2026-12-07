@@ -16,7 +16,7 @@
   /* ---------- 금액·면적 표기 ---------- */
   var won = function (p) {
     var u = Math.floor(p + 1e-9), m = Math.round((p - u) * 10000);
-    return (u ? u + '억' : '') + (m ? ' ' + m.toLocaleString() + '만' : '') || '0';
+    return ((u ? u + '억' : '') + (m ? ' ' + m.toLocaleString() + '만' : '')).trim() || '0';
   };
   var price = function (l) {
     return won(l.price);
