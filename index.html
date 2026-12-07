@@ -85,6 +85,9 @@ h2{font-size:26px;line-height:1.35;font-weight:700;letter-spacing:-.03em;margin:
 .ihead .pr{margin-left:auto}
 .ihead>*{min-width:0}
 .iname{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.pchg{font-size:.6em;margin-right:4px;vertical-align:.18em}
+.pchg.up{color:#e0322f}.pchg.dn{color:#2f6fe4}
+.was{margin:6px 0 0;font-size:15px;color:var(--sub);font-weight:500}
 .pr{font-size:26px;font-weight:700;letter-spacing:-.035em;color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tg{font-weight:600;font-size:16px;margin:8px 0 4px}
 .meta{margin-top:10px}
@@ -273,6 +276,13 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
     return /Mobi|Android|iPhone|iPad|iPod/i.test(u) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(u)) ? 'mobile' : 'pc';
   };
   var bandOf = function (l) { return B.band(l.price); };
+  /* 금액을 바꾸면 이전 금액과 비교해 ▲(올림, 빨강) ▼(내림, 파랑) */
+  var chg = function (l) { return l.prev != null && l.prev !== l.price ? (l.price > l.prev ? 'up' : 'dn') : ''; };
+  var pmark = function (l) {
+    var d = chg(l); if (!d) return '';
+    var t = '이전 ' + B.won(l.prev) + (d === 'up' ? '에서 올림' : '에서 내림');
+    return '<span class="pchg ' + d + '" title="' + esc(t) + '"><span aria-hidden="true">' + (d === 'up' ? '▲' : '▼') + '</span><span class="sr">' + esc(t) + '</span></span>';
+  };
   var match = function (l) {
     return (!F.dong || (C.find(function (c) { return c.n === l.cx; }) || {}).d === F.dong) && (!F.cx || l.cx === F.cx) && (!F.area || B.pyOf(l) === F.area) &&
       (!F.band || bandOf(l) === F.band) &&
@@ -320,7 +330,7 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
   var ptxt = function (l) { return l.pyt || py(l.supply) + '평형'; };
   var card = function (l) {
     return '<a class="card item" href="#listing-' + l.id + '" data-id="' + l.id + '">' +
-      '<div class="ihead"><span class="iname">' + esc(l.cx) + ' ' + esc(ptxt(l)) + '</span><span class="pr">' + price(l) + '</span></div>' +
+      '<div class="ihead"><span class="iname">' + esc(l.cx) + ' ' + esc(ptxt(l)) + '</span><span class="pr">' + pmark(l) + price(l) + '</span></div>' +
       (l.tag ? '<div class="tg">' + esc(l.tag) + '</div>' : '') +
       '<div class="sub">' + (l.bldg ? esc(B.dong(l.bldg)) + ' · ' : '') + '전용 ' + l.area + '㎡ · ' + B.floorTxt(l) + ' · ' + esc(l.dir) + '</div>' +
       '<div class="meta">' + tags(l) + '</div></a>';
@@ -424,7 +434,7 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
   var mini = function (l) {
     return '<button type="button" class="mini" data-go="' + l.id + '"><span><b>' + esc(l.cx) + ' ' + esc(ptxt(l)) + '</b>' +
       '<span class="s">' + (l.bldg ? esc(B.dong(l.bldg)) + ' · ' : '') + '전용 ' + l.area + '㎡ · ' + B.floorTxt(l) + ' · ' + esc(l.dir) + (regStr(l) ? ' · 확인 ' + regStr(l).slice(5) : '') + '</span></span>' +
-      '<span class="p">' + price(l) + '</span></button>';
+      '<span class="p">' + pmark(l) + price(l) + '</span></button>';
   };
   var botText = function (t) { return { who: 'bot', html: esc(t) }; };
   var lastFound = null;   /* 마지막 AI 검색에서 찾은 매물 수 (검색어 통계용) */
@@ -515,7 +525,7 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
       (rows.length ? '<div class="xl"><table class="xt"><thead><tr><th>단지</th><th>평형</th><th>층</th><th class="num">금액</th><th>확인일</th></tr></thead><tbody>' +
         rows.map(function (l) {
           return '<tr data-id="' + l.id + '"><td>' + esc(l.cx) + '</td><td>' + esc(ptxt(l)) +
-            '</td><td>' + esc(B.floorShort(l)) + '</td><td class="num">' + price(l) + '</td><td style="white-space:nowrap">' + regStr(l).slice(2) + '</td></tr>';
+            '</td><td>' + esc(B.floorShort(l)) + '</td><td class="num">' + pmark(l) + price(l) + '</td><td style="white-space:nowrap">' + regStr(l).slice(2) + '</td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="card sub">등록된 매물이 없습니다.</div>') + aiBox() + letter() + contactBox() + cafeBox() + brokerCard();
     bindAI();
     bindTabs();
@@ -543,7 +553,7 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
     document.title = l.cx + ' ' + l.deal + ' ' + price(l) + ' | ' + SITE;
     $('#app').innerHTML = '<a class="lnk" id="bk" href="#">← 목록으로</a>' +
       '<div class="hero" style="margin-top:16px"><div class="meta" style="margin:0 0 14px">' + tags(l) + '</div>' +
-      '<h1>' + price(l) + '</h1><p class="lead" style="margin-top:12px">' + esc(l.cx) + ' ' + esc(ptxt(l)) + ' · 전용 ' + l.area + '㎡</p>' +
+      '<h1>' + pmark(l) + price(l) + '</h1>' + (chg(l) ? '<p class="was">이전 ' + B.won(l.prev) + '에서 ' + B.won(Math.round(Math.abs(l.price - l.prev) * 10000) / 10000) + (chg(l) === 'up' ? ' 올림' : ' 내림') + '</p>' : '') + '<p class="lead" style="margin-top:12px">' + esc(l.cx) + ' ' + esc(ptxt(l)) + ' · 전용 ' + l.area + '㎡</p>' +
       (l.tag ? '<p class="sub" style="margin:6px 0 0">' + esc(l.tag) + '</p>' : '') + '</div>' +
       '<div class="card"><table>' + rows.map(function (r) {
         return '<tr><th>' + r[0] + '</th><td>' + esc(r[1]) +

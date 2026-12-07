@@ -103,7 +103,8 @@
       moveIn: r.move_in, rooms: r.rooms, baths: r.baths, approval: r.approval_date || '',
       parking: r.parking, mgmt: r.mgmt_fee, dir: r.direction, gap: r.gap || '',
       tag: r.tagline || '', desc: r.description || '', school: r.school || '', bldg: r.building || '', rec: !!r.recommended,
-      reg: kstDate(r.checked_at || r.created_at), ts: r.checked_at || r.created_at || ''
+      reg: kstDate(r.checked_at || r.created_at), ts: r.checked_at || r.created_at || '',
+      prev: r.prev_price == null ? null : Number(r.prev_price)   /* 금액을 고치기 전 값 (▲▼ 표시용) */
     };
   };
   var mapBroker = function (r) {
