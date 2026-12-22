@@ -107,6 +107,12 @@
       prev: r.prev_price == null ? null : Number(r.prev_price)   /* 금액을 고치기 전 값 (▲▼ 표시용) */
     };
   };
+  /* 공유 링크: 매물 내용(금액·평형·동 등)이 바뀌면 끝의 v 값도 바뀌어, 카페·카톡이 예전 미리보기 대신 새로 가져갑니다 */
+  var shareUrl = function (l) {
+    var s = [l.cid, l.price, l.pyt, l.bldg, l.dir, l.gap, l.tag, l.area].join('|'), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return 'https://banana-market.co.kr/m/' + l.id + '?v=' + h.toString(36).slice(0, 6);
+  };
   var mapBroker = function (r) {
     r = r || {};
     return { name: r.name || '', rep: r.rep || '', reg: r.reg_no || '', addr: r.address || '', tel: r.tel || '' };
@@ -146,7 +152,7 @@
   };
 
   window.BM = {
-    cfg: cfg, configured: configured, sb: sb, esc: esc, won: won, price: price, py: py, lvl: lvl,
+    cfg: cfg, configured: configured, sb: sb, esc: esc, shareUrl: shareUrl, won: won, price: price, py: py, lvl: lvl,
     DIRS: DIRS, PY: PY, BANDS: BANDS, GAP: GAP, HH: HH, AGES: AGES,
     dong: dong, floorTxt: floorTxt, floorShort: floorShort, floorDetail: floorDetail, band: band, pyOf: pyOf, hOf: hOf, ageOf: ageOf, yearsOf: yearsOf,
     todayStr: todayStr, kstDate: kstDate, regStr: regStr, loadData: loadData

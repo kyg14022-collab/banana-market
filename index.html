@@ -237,9 +237,9 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
 <div id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js?v=202612071552"></script>
-<script src="assets/common.js?v=202612071552"></script>
-<script src="assets/search.js?v=202612071552"></script>
+<script src="config.js?v=202612221752"></script>
+<script src="assets/common.js?v=202612221752"></script>
+<script src="assets/search.js?v=202612221752"></script>
 <script>
 (function () {
   var B = window.BM, esc = B.esc, price = B.price, py = B.py, lvl = B.lvl, regStr = B.regStr, todayStr = B.todayStr;
@@ -571,7 +571,7 @@ th{width:34%;color:var(--sub);font-weight:500;font-size:15px}td{font-weight:500}
     var root = $('#app');
     bindTel(root, 'tel', 'telbox', 'cp');
     $('#chat').addEventListener('click', function () { askKakao(inq(l)); });
-    $('#cplink').onclick = function () { copyText(location.origin + '/m/' + l.id, '이 매물 링크를 복사했습니다. 카페·카톡에 올리면 매물 정보가 미리보기로 나옵니다.', '주소창의 주소를 직접 복사해 주세요'); };
+    $('#cplink').onclick = function () { copyText(B.shareUrl(l), '이 매물 링크를 복사했습니다. 카페·카톡에 올리면 매물 정보가 미리보기로 나옵니다.', '주소창의 주소를 직접 복사해 주세요'); };
     bindItems();
   }
 

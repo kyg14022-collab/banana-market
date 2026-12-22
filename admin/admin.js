@@ -227,7 +227,7 @@
   function bindList() {
     document.querySelectorAll('[data-share]').forEach(function (b) {
       b.onclick = function () {
-        var u = 'https://banana-market.co.kr/m/' + b.dataset.share;
+        var u = B.shareUrl(S.listings.find(function (x) { return x.id === +b.dataset.share; }));
         var ok = function () { toast('공유 링크를 복사했어요: ' + u); }, no = function () { toast('복사가 막혀 있어요. 직접 입력해 주세요: ' + u); };
         try { navigator.clipboard.writeText(u).then(ok, no); } catch (e) { no(); }
       };
